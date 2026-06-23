@@ -5,7 +5,9 @@ A Google Workspace Gmail Add-on that lets users report suspected phishing emails
 ## What it does
 
 - Adds a **Report Phishing** button to the Gmail sidebar when an email is open
+- Shows the sender and subject of the email before prompting for confirmation
 - Shows a configurable confirmation dialog before sending
+- Displays a success screen thanking the user after the report is submitted
 - Auto-forwards the original email as an `.eml` attachment to a configured SOC inbox
 - Retries up to 3 times on transient send failures
 
@@ -21,9 +23,11 @@ Before deploying, edit the `CONFIG` block at the top of `src/settings.js`:
 
 ```javascript
 var CONFIG = {
-  SOC_INBOX: 'security@yourcompany.com',       // required
+  SOC_INBOX: 'security@yourcompany.com',        // required - where reports are sent
   CONFIRM_MESSAGE: 'Are you sure...',           // shown before submitting
-  DISPLAY_NAME: 'Phish Button'                  // Gmail sidebar label
+  DISPLAY_NAME: 'Phish Button'                  // name shown in the Gmail sidebar and card header
+  EMAIL_DISPLAY_NAME: 'Phish Button'            // sender display name on report emails to the SOC
+  LOGO_URL: 'https://...'                       // publicly accessible HTTPS URL (96x96 PNG or SVG)
 };
 ```
 
@@ -79,16 +83,6 @@ First, reveal the manifest: **Project Settings (gear icon) → check "Show `apps
 
 - **Testing:** Deploy → Test deployments → Install for yourself
 - **Org-wide rollout:** Deploy → New deployment → Add-on
-
-## Publishing to the Workspace Marketplace
-
-This add-on is currently deployed privately. To publish publicly:
-
-1. Change the OAuth consent screen user type from **Internal** to **External**
-2. Complete [Google's OAuth app verification](https://support.google.com/cloud/answer/9110914)
-3. Submit for [Workspace Marketplace review](https://developers.google.com/workspace/marketplace/how-to-publish)
-
-Allow 2–4 weeks for the review process.
 
 ## Logo
 
